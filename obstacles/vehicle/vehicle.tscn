@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://bmt3tqv3ckg2w"]
+
+[ext_resource type="Script" uid="uid://8cqm328f3ovm" path="res://obstacles/vehicle/vehicle.gd" id="1_5cnts"]
+[ext_resource type="Texture2D" uid="uid://y8wpm0lds54d" path="res://assests/images/Taxi.png" id="1_owyem"]
+[ext_resource type="Texture2D" uid="uid://bair8toajuy3h" path="res://assests/images/Bus.png" id="2_mmj4v"]
+[ext_resource type="Texture2D" uid="uid://but35gga4f7g5" path="res://assests/images/Car1.png" id="3_equlq"]
+[ext_resource type="Texture2D" uid="uid://bbeutddqnx4vu" path="res://assests/images/Car2.png" id="4_g4x0a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwiia"]
+atlas = ExtResource("2_mmj4v")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxkej"]
+atlas = ExtResource("2_mmj4v")
+region = Rect2(128, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cnts"]
+atlas = ExtResource("1_owyem")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_equlq"]
+atlas = ExtResource("1_owyem")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4x0a"]
+atlas = ExtResource("3_equlq")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmj4v"]
+atlas = ExtResource("3_equlq")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jaeng"]
+atlas = ExtResource("4_g4x0a")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8puxv"]
+atlas = ExtResource("4_g4x0a")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4x0a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwiia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxkej")
+}],
+"loop": true,
+"name": &"bus",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cnts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_equlq")
+}],
+"loop": true,
+"name": &"move1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4x0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mmj4v")
+}],
+"loop": true,
+"name": &"move2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jaeng")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8puxv")
+}],
+"loop": true,
+"name": &"move3",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_owyem"]
+resource_local_to_scene = true
+size = Vector2(56, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mmj4v"]
+resource_local_to_scene = true
+size = Vector2(109, 38)
+
+[node name="Vehicle" type="RigidBody2D" unique_id=769885295]
+collision_mask = 0
+mass = 0.001
+gravity_scale = 0.0
+linear_velocity = Vector2(1, 0)
+script = ExtResource("1_5cnts")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=877232124]
+sprite_frames = SubResource("SpriteFrames_g4x0a")
+animation = &"bus"
+
+[node name="carShape" type="CollisionShape2D" parent="." unique_id=1223798177]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_owyem")
+
+[node name="busShape" type="CollisionShape2D" parent="." unique_id=808034511]
+position = Vector2(-3.5, -3)
+shape = SubResource("RectangleShape2D_mmj4v")
